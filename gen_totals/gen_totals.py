@@ -44,6 +44,16 @@ AVERAGE = pd.concat([avg, missing_data], ignore_index=True)
 
 
 
+# gen_totals/<yr>[_ps]_pbp.csv: the engine's player season totals (engine_totals, copied by averages_scrape.py) since
+# 2026-12-09; pbpstats' get-totals before. Its seven columns with no engine source were dropped from pbp_columns
+# (pbpstats retirement, decision 3: the take-foul penalty counts and the ShotQuality averages).
+# Last season (end year) whose play-by-play doesn't record the column:
+NOT_RECORDED_THROUGH = {
+    'FoulsDrawn': 2005, 'Offensive Fouls Drawn': 2005, 'Loose Ball Fouls Drawn': 2005,   # fouled player named from 2005-06
+    'Charge Fouls': 2010, 'Charge Fouls Drawn': 2010,                                   # charges labelled from 2010-11
+}
+
+
 def collect_yeardata(ps=False):
     frames = []
     trail=''
@@ -61,6 +71,11 @@ def collect_yeardata(ps=False):
             df2=pd.read_csv(str(year)+trail+'_pbp'+'.csv')
  
             df2.rename(columns={'EntityId':'PLAYER_ID'},inplace=True)
+            # The play-by-play doesn't record these before the season shown, so the engine's count there is
+            # partial (fouls drawn: shooting fouls only) or 0 (charges): blank, as pbpstats left them (2026-12-09).
+            for col, last_unrecorded in NOT_RECORDED_THROUGH.items():
+                if year <= last_unrecorded and col in df2.columns:
+                    df2[col] = np.nan
 
             # Compare names case-sensitively: PBP Points/PlusMinus are different stats from the
             # tracking POINTS/PLUSMINUS columns and were being dropped as duplicates.
@@ -186,8 +201,8 @@ pbp_columns = [
     "Offensive Fouls Drawn", "FTA", "2pt And 1 Free Throw Trips", "TwoPtShootingFoulsDrawn",
     "NonShootingFoulsDrawn", "Blocked2s", "Blocked3s", "BlockedArc3", "BlockedAtRim",
     "BlockedCorner3", "BlockedLongMidRange", "BlockedShortMidRange", "Blocks", "RecoveredBlocks",
-    "FirstChancePoints", "PenaltyPointsExcludingTakeFouls", "PenaltyOffPossExcludingTakeFouls",
-    "NonShootingPenaltyNonTakeFouls", "NonShootingPenaltyNonTakeFoulsDrawn", "Period1Fouls2Minutes",
+    "FirstChancePoints", 
+    "Period1Fouls2Minutes",
     "Period2Fouls2Minutes", "Period3Fouls3Minutes", "Period4Fouls4Minutes", "OnOffRtg", "OnDefRtg",
     "Assisted2sPct", "NonPutbacksAssisted2sPct", "Assisted3sPct", "Fg3Pct", "SecondChanceFg3Pct",
     "PenaltyFg3Pct", "NonHeaveFg3Pct", "Fg2Pct", "SecondChanceFg2Pct", "PenaltyFg2Pct", "EfgPct",
@@ -208,8 +223,8 @@ pbp_columns = [
     "SecondChanceCorner3Accuracy", "SecondChanceCorner3PctAssisted", "SecondChanceArc3Frequency",
     "SecondChanceArc3Accuracy", "SecondChanceArc3PctAssisted", "PenaltyAtRimFrequency",
     "PenaltyAtRimAccuracy", "PenaltyCorner3Frequency", "PenaltyCorner3Accuracy", "PenaltyArc3Frequency",
-    "PenaltyArc3Accuracy", "AtRimFG3AFrequency", "NonHeaveArc3Accuracy", "ShotQualityAvg",
-    "SecondChanceShotQualityAvg", "PenaltyShotQualityAvg", "ShootingFoulsDrawnPct", "TwoPtShootingFoulsDrawnPct",
+    "PenaltyArc3Accuracy", "AtRimFG3AFrequency", "NonHeaveArc3Accuracy", 
+    "ShootingFoulsDrawnPct", "TwoPtShootingFoulsDrawnPct",
     "SecondChancePointsPct", "PenaltyPointsPct", "Avg2ptShotDistance", "Avg3ptShotDistance",
     "AtRimOffReboundedPct", "ShortMidRangeOffReboundedPct", "LongMidRangeOffReboundedPct",
     "ThreePtOffReboundedPct", "PenaltyOffPossPct", "HeaveAttempts", "Technical Free Throw Trips",
