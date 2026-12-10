@@ -3,7 +3,6 @@
 # Convert Jupyter notebooks to Python scripts in their respective directories
 cd game_report
 python ~/basketball/nb2py.py game_report_scrape.ipynb
-python ~/basketball/nb2py.py pbp_gamelogs.ipynb
 cd ..
 
 
@@ -29,7 +28,8 @@ cd ..
 # Run the Python scripts in their respective directories
 cd game_report
 python game_report_scrape.py
-python pbp_gamelogs.py
+# pbp_gamelogs.py (pbpstats team game logs) retired 2026-12-10, pbpstats retirement Phase 3: the team game logs come
+# from the engine (engine_totals/game_report/team, read by teamgame_report/all_games_build.py) since 2026-12-08.
 
 cd all_games/
 
