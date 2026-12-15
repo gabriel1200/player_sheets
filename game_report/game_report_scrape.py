@@ -18,6 +18,7 @@ import time
 from datetime import datetime
 from requests.exceptions import RequestException # Import for better error handling
 from game_checks import incomplete_dates, revised_dates
+import player_teams
 def format_date_to_url(date):
     # Convert date from YYYYMMDD to datetime object
     date_obj = datetime.strptime(str(date), '%Y%m%d')
@@ -121,6 +122,9 @@ def pull_game_level(dateframe, start_year,end_year,ps=False):
         if test != False:
             countframe=countframe[countframe.GAME_DATE<game_date]
 
+        # A re-fetched date lists traded players under their new team: each player-game's team comes from the NBA's game
+        # log instead (player_teams.py), before the checks below, which compare drives by team, and after new dates are added.
+        team_log = player_teams.game_log(pull_data, str(year - 1) + '-' + str(year)[-2:], stype)
         year_dates = countframe['GAME_DATE'].unique().tolist()
         if os.path.exists('year_files/'+str(year)+trail+'_games.csv'):
             df= pd.read_csv('year_files/'+str(year)+trail+'_games.csv')
@@ -130,6 +134,7 @@ def pull_game_level(dateframe, start_year,end_year,ps=False):
             if test != False:
                 df=df[df.date<game_date]
 
+            df = player_teams.relabel(df, team_log)
             latest = datetime.strptime(str(int(countframe['GAME_DATE'].max())), '%Y%m%d')
             stale = incomplete_dates(df, countframe)
             if stale:
@@ -379,7 +384,7 @@ def pull_game_level(dateframe, start_year,end_year,ps=False):
                 time.sleep(1)
     
 
-        yeardata=pd.concat(year_frame)
+        yeardata=player_teams.relabel(pd.concat(year_frame), team_log)
         print(len(yeardata))
         yeardata['playoffs']=ps
         print('year_files/'+str(year)+trail+'_games.csv')
@@ -628,6 +633,7 @@ for year in range(start_year,end_year):
     all_games=all_games.merge(year_dates,how='left',on=['GAME_ID','TEAM_ID'])
     print(all_games.tail())
 
+    player_teams.check(all_games, player_teams.game_log(pull_data, str(year - 1) + '-' + str(year)[-2:], 'Playoffs' if ps else 'Regular%20Season'))
     all_games.to_csv('all_games/all_'+str(year)+trail+'.csv',index=False)
     all_games.to_parquet('all_games/all_'+str(year)+trail+'.parquet', index=False)
     #all_games.head(1).to_csv('all_games/sample.csv')
