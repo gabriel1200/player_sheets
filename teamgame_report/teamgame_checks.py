@@ -90,6 +90,14 @@ def revised_dates(saved, dates, team_drives, tol=REVISION_TOL):
         day = ours.xs(d, level='date')
         if teams & set(day.index):
             theirs = team_drives(d, d)
-            if theirs and off(theirs, day):
+            if not theirs:
+                continue
+            # The NBA has also dropped tracking it once served (OKC-POR 2026-11-10: zero drives, no openness or
+            # defense rows a week later). A re-fetch would overwrite good numbers with blanks, so keep what we have.
+            lost = sorted(int(t) for t, n in day.items() if n > 0 and not theirs.get(t))
+            if lost:
+                print(f'stats.nba.com no longer has tracking for {lost} on {d}: keeping the saved date')
+                continue
+            if off(theirs, day):
                 revised.append(d)
     return revised
