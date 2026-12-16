@@ -39,6 +39,7 @@ def incomplete_dates(saved, expected):
 # as revised when a team's drives there differ from stats.nba.com by more than
 # this many.
 REVISION_TOL = 2
+DROP_SHARE = 0.15
 
 
 def revised_dates(saved, dates, team_drives, tol=REVISION_TOL):
@@ -74,6 +75,13 @@ def revised_dates(saved, dates, team_drives, tol=REVISION_TOL):
             lost = sorted(int(t) for t, n in day.items() if n > 0 and not theirs.get(t))
             if lost:
                 print(f'stats.nba.com no longer has tracking for {lost} on {d}: keeping the saved date')
+                continue
+            # It has also cut drives it once served (DAL-SAS 2026-11-04: 143, then 97 two weeks later, while the tracking
+            # feed fits the 143; opening week is back near its half count). A revision that takes away more than DROP_SHARE
+            # of a team's drives is refused, and the date stays as saved. Upward revisions and small ones still come through.
+            cut = {int(t): (int(n), int(theirs[t])) for t, n in day.items() if theirs[t] < n * (1 - DROP_SHARE) and n - theirs[t] > tol}
+            if cut:
+                print(f'stats.nba.com cut drives on {d}, keeping the saved date (team: saved, now): {cut}')
                 continue
             if off(theirs, day):
                 revised.append(d)

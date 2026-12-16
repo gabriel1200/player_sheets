@@ -4,7 +4,11 @@
 From 2024-25 the NBA's TIME_OF_POSS carries lumps of about 3.7 extra minutes on random player-games, so it can't show how a player changes from season to season:
 - Through 2023-24: the NBA's number, untouched.
 - 2024-25 and 2025-26: the values saved before the revision, written once (nba-pipeline/tools/top_default/apply_saved.py).
-- 2026-27 on: an ESTIMATE, from this file. Seconds = 1.42 x touches + 0.88 x dribbles - 2.77 per player-game, times the player's frozen factor (top_factors.csv).
+- 2026-27 on (changed 2026-12-15): the NBA's number, put back on the scale every earlier season uses. The NBA fixed it on 2026-11-19 for 2024-25 on: the lumps are gone, and it reads about
+  16.3 minutes per team-game where the old stat read 20.8. Minutes = 1.0022 x the NBA's + 0.0114 x touches + 0.0149, times the player's frozen factor (top_factors.csv, factor_nba), fit on
+  2024-25 and 2025-26 against the saved values. Fit on one season and tested on the other, a season average is off by 0.06 minutes a game (the formula below: 0.07 to 0.08).
+  A date whose NBA level is off the fixed scale (NBA_LEVEL), or a player the NBA has no number for, gets the estimate below instead, and the run says so.
+- The fallback, and the default from 2026-11-05 to 2026-12-15: an ESTIMATE, from this file. Seconds = 1.42 x touches + 0.88 x dribbles - 2.77 per player-game, times the player's frozen factor (top_factors.csv).
   The factor is his 2025-26 real number over this formula, shrunk toward 1. It can never be refreshed, because real values stop at 2025-26. New players get 1.
   Seconds per touch is the estimate over touches, x 0.92 to stay on the older touch count every earlier season uses (owner's suggestion). So touches x seconds per touch is about 8% off time of possession on these rows, as it already is in the 2024-25 and 2025-26 game logs.
 
@@ -25,12 +29,14 @@ FIRST_ESTIMATED = 2027
 SEC_PER_TOUCH, SEC_PER_DRIBBLE, SEC_CONSTANT = 1.42, 0.88, -2.77     # fit on 2024-25 and 2025-26 against the saved values
 PARTIAL_TOUCHES, DOUBLED_TOUCHES_PER_MIN = 200, 2.4                  # team-games outside these aren't real tracking (web_app/scripts/build_game_finder.py)
 TOUCH_SCALE = 0.92     # the NBA's touches now per the older count, the same team-games both ways: 0.922 in 2024-25, 0.915 in 2025-26. Unscaled, a 2025-26 test read 0.26 s too high league-wide and 27% of players moved the wrong way; scaled, 0.01 s and 16%.
+NBA_MINUTES, NBA_TOUCHES, NBA_CONSTANT = 1.0022, 0.0114, 0.0149      # fit on 2024-25 and 2025-26: saved minutes from the NBA's fixed minutes and our touches (nba-pipeline/tools/top_default/build_factors_nba.py)
+NBA_LEVEL = (0.70, 0.92)     # a date's NBA minutes over the touches and dribbles formula's, same players: the fixed stat runs 0.75 to 0.91 on every date since 2024-25, the broken one was 0.98 and up on every regular-season date
 ON, SEC, ON_NBA, SEC_NBA = 'TIME_OF_POSS', 'AVG_SEC_PER_TOUCH', 'TIME_OF_POSS_NBA', 'AVG_SEC_PER_TOUCH_NBA'
 
 
-def factors():
+def factors(column='factor'):
     path = os.path.join(HERE, 'top_factors.csv')
-    return pd.read_csv(path).set_index('PLAYER_ID').factor if os.path.exists(path) else pd.Series(dtype=float)
+    return pd.read_csv(path).set_index('PLAYER_ID')[column] if os.path.exists(path) else pd.Series(dtype=float)
 
 
 def formula(touches, drib_per_touch):
@@ -52,10 +58,30 @@ def estimate(frame, table=None):
     return est.where(real_tracking(frame)).round(1)
 
 
+def from_nba(frame, table=None):
+    """The NBA's fixed minutes on the older scale. Blank where the NBA has no number, where the game's tracking isn't real, or on a date whose level isn't the fixed stat's."""
+    table = factors('factor_nba') if table is None else table
+    nba = pd.to_numeric(frame[ON_NBA] if ON_NBA in frame else frame[ON], errors='coerce'); real = real_tracking(frame)
+    both = pd.DataFrame(dict(date=frame.date, nba=nba, est=formula(frame.TOUCHES, frame.AVG_DRIB_PER_TOUCH)))[real & nba.notna()].groupby('date')[['nba', 'est']].sum()
+    level = both.nba / both.est.where(both.est > 0)
+    off = level[~level.between(*NBA_LEVEL) & level.notna()]
+    if len(off):
+        print('WARNING top_default: the NBA time of possession is off its fixed scale on these dates, so they use the touches and dribbles estimate:', off.round(2).to_dict())
+    touches = pd.to_numeric(frame.TOUCHES, errors='coerce')
+    out = ((NBA_MINUTES * nba + NBA_TOUCHES * touches + NBA_CONSTANT) * frame.PLAYER_ID.map(table).fillna(1.0).values).clip(lower=0).where(touches > 0, 0.0)
+    return out.where(real & nba.notna() & touches.notna() & ~frame.date.isin(off.index)).round(1)
+
+
+def default(frame):
+    """(minutes, how many rows fell back to the estimate)."""
+    new, est = from_nba(frame), estimate(frame)
+    return new.where(new.notna(), est), int((new.isna() & est.notna()).sum())
+
+
 def write_columns(frame, default, seconds, base):
     """Write the default into TIME_OF_POSS and AVG_SEC_PER_TOUCH and keep the NBA's beside them, in the parquet and the csv of one file. Run twice, the result is the same."""
     for col, new, keep in ((ON, default, ON_NBA), (SEC, seconds, SEC_NBA)):
-        nba = frame[keep].combine_first(frame[col]) if keep in frame else frame[col]
+        nba = frame[keep] if keep in frame else frame[col]     # a row the NBA has no number for stays blank on a second run, never our own value
         frame[keep] = nba
         frame[col] = new.values
     frame.to_parquet(base + '.parquet.tmp', index=False); os.replace(base + '.parquet.tmp', base + '.parquet')
@@ -98,9 +124,9 @@ def apply_players(year=SEASON_YEAR, ps=PLAYOFFS):
         print('top_default players: nothing to do for', year, trail); return
     frame = pd.read_parquet(base + '.parquet')
     frame['GAME_ID'] = pd.to_numeric(frame.GAME_ID, errors='coerce')
-    est = estimate(frame); write_columns(frame, est, seconds_per_touch(est, frame.TOUCHES), base)
+    est, fell_back = default(frame); write_columns(frame, est, seconds_per_touch(est, frame.TOUCHES), base)
     games = apply_game_files(frame, os.path.join(HERE, f'game_report/{year}'))
-    print(f'top_default players {year}{trail}: {len(frame)} rows, {est.isna().sum()} blank, {games} per-game files, per team-game {est.sum() / frame.groupby(["GAME_ID", "TEAM_ABBREVIATION"]).ngroups:.1f} (NBA {frame[ON_NBA].sum() / frame.groupby(["GAME_ID", "TEAM_ABBREVIATION"]).ngroups:.1f})')
+    print(f'top_default players {year}{trail}: {len(frame)} rows, {est.isna().sum()} blank, {fell_back} on the fallback estimate, {games} per-game files, per team-game {est.sum() / frame.groupby(["GAME_ID", "TEAM_ABBREVIATION"]).ngroups:.1f} (NBA {frame[ON_NBA].sum() / frame.groupby(["GAME_ID", "TEAM_ABBREVIATION"]).ngroups:.1f})')
 
 
 def apply_game_files(frame, folder):
