@@ -27225,9 +27225,11 @@ nba_id,Player,year,G
 1642273.0,Kyshawn George,2027,26
 1626164.0,Devin Booker,2027,25
 201142.0,Kevin Durant,2027,26
+203999.0,Nikola Jokić,2027,24
 1631095.0,Jabari Smith Jr.,2027,26
 203944.0,Julius Randle,2027,25
-203999.0,Nikola Jokić,2027,23
+1628378.0,Donovan Mitchell,2027,25
+1627750.0,Jamal Murray,2027,23
 1630228.0,Jonathan Kuminga,2027,26
 1628389.0,Bam Adebayo,2027,25
 1641708.0,Amen Thompson,2027,25
@@ -27235,30 +27237,31 @@ nba_id,Player,year,G
 1643408.0,Darryn Peterson,2027,27
 1628983.0,Shai Gilgeous-Alexander,2027,24
 1642847.0,Jeremiah Fears,2027,27
+1642264.0,Stephon Castle,2027,26
 1630532.0,Franz Wagner,2027,23
+1641739.0,Toumani Camara,2027,26
 1629008.0,Michael Porter Jr.,2027,24
 1629008.0,Michael Porter Jr.,2027,22
 1629008.0,Michael Porter Jr.,2027,2
-1628378.0,Donovan Mitchell,2027,24
+201935.0,James Harden,2027,24
 1630700.0,Dyson Daniels,2027,25
 1628369.0,Jayson Tatum,2027,23
 1642865.0,Yaxel Lendeborg,2027,25
 1629627.0,Zion Williamson,2027,24
-1627750.0,Jamal Murray,2027,22
 1630180.0,Saddiq Bey,2027,27
 1642843.0,Cooper Flagg,2027,23
 1629638.0,Nickeil Alexander-Walker,2027,25
 1629639.0,Tyler Herro,2027,25
 203076.0,Anthony Davis,2027,23
+1641705.0,Victor Wembanyama,2027,25
 1630217.0,Desmond Bane,2027,23
 1642450.0,Daniss Jenkins,2027,25
-1642264.0,Stephon Castle,2027,25
+1630166.0,Deni Avdija,2027,24
+1630170.0,Devin Vassell,2027,25
 1629636.0,Darius Garland,2027,24
 1626157.0,Karl-Anthony Towns,2027,24
-1641739.0,Toumani Camara,2027,25
 1642266.0,Ja'Kobe Walter,2027,25
 1629675.0,Naz Reid,2027,24
-201935.0,James Harden,2027,23
 1630168.0,Onyeka Okongwu,2027,25
 1630578.0,Alperen Şengün,2027,23
 1628976.0,Wendell Carter Jr.,2027,24
@@ -27266,30 +27269,27 @@ nba_id,Player,year,G
 1629029.0,Luka Dončić,2027,21
 1642907.0,Cedric Coward,2027,26
 1628969.0,Mikal Bridges,2027,26
-1641705.0,Victor Wembanyama,2027,24
+1631128.0,Christian Braun,2027,23
 1643407.0,AJ Dybantsa,2027,22
 203497.0,Rudy Gobert,2027,25
 1641764.0,Brandin Podziemski,2027,23
 1628401.0,Derrick White,2027,25
 1629631.0,De'Andre Hunter,2027,22
+1630577.0,Julian Champagnie,2027,27
 1627783.0,Pascal Siakam,2027,24
-1630170.0,Devin Vassell,2027,24
-1630166.0,Deni Avdija,2027,23
 1628415.0,Dillon Brooks,2027,25
 203507.0,Giannis Antetokounmpo,2027,23
 1629013.0,Landry Shamet,2027,26
-1631128.0,Christian Braun,2027,22
 1628970.0,Miles Bridges,2027,25
 1627734.0,Domantas Sabonis,2027,23
-1630577.0,Julian Champagnie,2027,26
 1641709.0,Ausar Thompson,2027,24
 1630193.0,Immanuel Quickley,2027,22
+1642270.0,Donovan Clingan,2027,26
 1641824.0,Matas Buzelis,2027,25
 1642272.0,Jared McCain,2027,25
 1641706.0,Brandon Miller,2027,22
 1642377.0,Jaylen Wells,2027,27
 1630552.0,Jalen Johnson,2027,21
-1642270.0,Donovan Clingan,2027,25
 1630559.0,Austin Reaves,2027,19
 2544.0,LeBron James,2027,21
 1642349.0,Ajay Mitchell,2027,23
@@ -27300,6 +27300,7 @@ nba_id,Player,year,G
 1629656.0,Quentin Grimes,2027,23
 1629023.0,P.J. Washington,2027,22
 1628384.0,OG Anunoby,2027,20
+1631321.0,Sidy Cissoko,2027,26
 1631170.0,Jaime Jaquez Jr.,2027,24
 1630224.0,Jalen Green,2027,24
 1630224.0,Jalen Green,2027,20
@@ -27310,10 +27311,12 @@ nba_id,Player,year,G
 1630598.0,Aaron Wiggins,2027,25
 203484.0,Kentavious Caldwell-Pope,2027,27
 1628404.0,Josh Hart,2027,21
+1630703.0,Scoot Henderson,2027,26
 1628368.0,De'Aaron Fox,2027,22
+203932.0,Aaron Gordon,2027,23
 1627884.0,Derrick Jones Jr.,2027,23
 1628989.0,Kevin Huerter,2027,24
-1631321.0,Sidy Cissoko,2027,25
+1628386.0,Jarrett Allen,2027,23
 1631217.0,Moussa Diabaté,2027,21
 1631221.0,Collin Gillespie,2027,25
 1628381.0,John Collins,2027,25
@@ -27330,14 +27333,12 @@ nba_id,Player,year,G
 1627832.0,Fred VanVleet,2027,21
 1641710.0,Anthony Black,2027,20
 1631106.0,Tari Eason,2027,26
-1630703.0,Scoot Henderson,2027,25
 1630529.0,Herbert Jones,2027,25
-203932.0,Aaron Gordon,2027,22
 1631222.0,Jake LaRavia,2027,24
 201950.0,Jrue Holiday,2027,22
-1628386.0,Jarrett Allen,2027,22
 203952.0,Andrew Wiggins,2027,25
 1629680.0,Matisse Thybulle,2027,25
+1631212.0,Peyton Watson,2027,22
 1627751.0,Jakob Poeltl,2027,23
 1642844.0,Dylan Harper,2027,20
 1629014.0,Anfernee Simons,2027,27
@@ -27347,9 +27348,9 @@ nba_id,Player,year,G
 202681.0,Kyrie Irving,2027,19
 1642276.0,Kel'el Ware,2027,27
 202691.0,Klay Thompson,2027,24
+1629661.0,Cameron Johnson,2027,21
 1641730.0,Noah Clowney,2027,25
 201572.0,Brook Lopez,2027,24
-1631212.0,Peyton Watson,2027,21
 1629640.0,Keldon Johnson,2027,25
 1641796.0,Pelle Larsson,2027,21
 1642347.0,Jamal Shead,2027,25
@@ -27359,7 +27360,6 @@ nba_id,Player,year,G
 1630163.0,LaMelo Ball,2027,20
 1629655.0,Daniel Gafford,2027,24
 1629652.0,Luguentz Dort,2027,23
-1629661.0,Cameron Johnson,2027,20
 1641729.0,Brice Sensabaugh,2027,27
 1630188.0,Jalen Smith,2027,22
 203897.0,Zach LaVine,2027,17
@@ -27399,31 +27399,31 @@ nba_id,Player,year,G
 1642863.0,Khaman Maluach,2027,25
 1630538.0,Bones Hyland,2027,27
 1630173.0,Precious Achiuwa,2027,21
+201942.0,DeMar DeRozan,2027,22
+1642878.0,Tyrese Proctor,2027,25
+1630241.0,Sam Merrill,2027,20
+1630596.0,Evan Mobley,2027,15
 1643417.0,Nate Ament,2027,25
 1642874.0,Danny Wolf,2027,20
-1642878.0,Tyrese Proctor,2027,24
 1630230.0,Naji Marshall,2027,21
 1643512.0,Allen Graves,2027,25
+1643509.0,Meleek Thomas,2027,21
 1642867.0,Collin Murray-Boyles,2027,20
 1626171.0,Bobby Portis,2027,25
 1631165.0,Keon Ellis,2027,24
 1642848.0,Tre Johnson,2027,24
 1643530.0,Aday Mara,2027,20
 1627777.0,Georges Niang,2027,25
-201942.0,DeMar DeRozan,2027,21
 1643553.0,Ryan Conwell,2027,23
-1643509.0,Meleek Thomas,2027,20
 1627741.0,Buddy Hield,2027,23
 1630591.0,Jalen Suggs,2027,16
 203935.0,Marcus Smart,2027,20
-1630241.0,Sam Merrill,2027,19
 1629673.0,Jordan Poole,2027,21
 1629673.0,Jordan Poole,2027,19
 1629673.0,Jordan Poole,2027,2
 1642263.0,Reed Sheppard,2027,23
 1629004.0,Svi Mykhailiuk,2027,22
 1626181.0,Norman Powell,2027,15
-1630596.0,Evan Mobley,2027,14
 1630167.0,Obi Toppin,2027,22
 1631245.0,Quenton Jackson,2027,21
 1629622.0,Max Strus,2027,18
@@ -27437,6 +27437,7 @@ nba_id,Player,year,G
 1642856.0,Egor Dëmin,2027,19
 1629012.0,Collin Sexton,2027,24
 1627936.0,Alex Caruso,2027,19
+1642350.0,Trevon Brazile,2027,24
 1642920.0,Kobe Sanders,2027,23
 1643567.0,Emanuel Sharp,2027,24
 1643516.0,Morez Johnson Jr.,2027,23
@@ -27445,7 +27446,6 @@ nba_id,Player,year,G
 1629750.0,Javonte Green,2027,22
 1629646.0,Charles Bassey,2027,23
 1642954.0,Will Richard,2027,22
-1642350.0,Trevon Brazile,2027,23
 1629731.0,Dean Wade,2027,15
 1630182.0,Josh Green,2027,20
 1641707.0,Taylor Hendricks,2027,22
@@ -27457,12 +27457,13 @@ nba_id,Player,year,G
 1642383.0,Walter Clayton,2027,23
 1629048.0,Goga Bitadze,2027,22
 201939.0,Stephen Curry,2027,14
+1642281.0,Jaylon Tyson,2027,16
+1642868.0,Carter Bryant,2027,26
 1630540.0,Miles McBride,2027,21
 1642864.0,Hugo González,2027,26
 203924.0,Jerami Grant,2027,17
 1628436.0,Luke Kornet,2027,25
 1628997.0,Caleb Martin,2027,17
-1642281.0,Jaylon Tyson,2027,15
 203468.0,CJ McCollum,2027,14
 1643515.0,Christian Anderson Jr.,2027,23
 1628379.0,Luke Kennard,2027,21
@@ -27471,12 +27472,12 @@ nba_id,Player,year,G
 1641775.0,Jordan Walsh,2027,24
 1631108.0,Max Christie,2027,21
 1629011.0,Mitchell Robinson,2027,19
-1642868.0,Carter Bryant,2027,25
 1630172.0,Patrick Williams,2027,18
 1642914.0,Javon Small,2027,19
 1626220.0,Royce O'Neale,2027,18
 1641778.0,Leaky Black,2027,20
 1641716.0,Jarace Walker,2027,20
+203084.0,Harrison Barnes,2027,24
 1627749.0,Dejounte Murray,2027,12
 1627749.0,Dejounte Murray,2027,9
 1627749.0,Dejounte Murray,2027,3
@@ -27485,12 +27486,12 @@ nba_id,Player,year,G
 1628374.0,Lauri Markkanen,2027,11
 1628964.0,Mo Bamba,2027,18
 1642855.0,Noa Essengue,2027,24
-203084.0,Harrison Barnes,2027,23
+1629057.0,Robert Williams,2027,20
+1629630.0,Ja Morant,2027,11
 1630568.0,Luka Garza,2027,25
 1631255.0,Karlo Matković,2027,20
 1628370.0,Malik Monk,2027,20
 1642857.0,Kasparas Jakučionis,2027,19
-1629057.0,Robert Williams,2027,19
 1629651.0,Nic Claxton,2027,15
 1642849.0,Nolan Traoré,2027,14
 1642274.0,Yves Missi,2027,15
@@ -27499,11 +27500,10 @@ nba_id,Player,year,G
 1642877.0,Micah Peavy,2027,18
 1641771.0,Jalen Slawson,2027,22
 1627780.0,Gary Payton II,2027,22
+1628963.0,Marvin Bagley III,2027,24
 1642918.0,Alijah Martin,2027,23
-1629630.0,Ja Morant,2027,10
 1629021.0,Moritz Wagner,2027,17
 1626204.0,Larry Nance Jr.,2027,23
-1628963.0,Marvin Bagley III,2027,23
 1630643.0,Jay Huff,2027,20
 203083.0,Andre Drummond,2027,21
 1630314.0,Brandon Williams,2027,18
@@ -27537,13 +27537,14 @@ nba_id,Player,year,G
 1631107.0,Nikola Jović,2027,16
 1630583.0,Santi Aldama,2027,15
 1642928.0,Dylan Cardwell,2027,16
+1629162.0,Jordan McLaughlin,2027,19
 1631121.0,Bryce McGowens,2027,14
 1630631.0,Jose Alvarado,2027,18
 1629020.0,Jarred Vanderbilt,2027,19
 1642066.0,Myron Gardner,2027,18
+1643257.0,Jayson Kent,2027,15
 1642271.0,Kyle Filipowski,2027,19
 1631250.0,Pete Nance,2027,10
-1629162.0,Jordan McLaughlin,2027,18
 1642461.0,Spencer Jones,2027,11
 1630169.0,Tyrese Haliburton,2027,7
 1631159.0,Leonard Miller,2027,14
@@ -27557,7 +27558,6 @@ nba_id,Player,year,G
 204456.0,T.J. McConnell,2027,12
 1629111.0,Jock Landale,2027,12
 1643717.0,Josh Dix,2027,11
-1643257.0,Jayson Kent,2027,14
 1631119.0,Jaylin Williams,2027,10
 1631230.0,Dominick Barlow,2027,9
 203994.0,Jusuf Nurkić,2027,8
@@ -27569,38 +27569,38 @@ nba_id,Player,year,G
 1628380.0,Zach Collins,2027,14
 1642394.0,Baba Miller,2027,19
 1642889.0,Labaron Philon Jr.,2027,20
-1630695.0,Micah Potter,2027,16
+1630695.0,Micah Potter,2027,17
 1630164.0,James Wiseman,2027,15
 1641761.0,Grant Nelson,2027,9
+1631124.0,Julian Strawther,2027,8
+1642382.0,Branden Carlson,2027,18
+1642948.0,Ryan Nembhard,2027,11
 203500.0,Steven Adams,2027,10
-1642382.0,Branden Carlson,2027,17
 1631199.0,Ron Harper Jr.,2027,16
 1630162.0,Anthony Edwards,2027,4
 1630579.0,Jericho Sims,2027,15
+1641807.0,Norchad Omier,2027,10
 1631218.0,Trayce Jackson-Davis,2027,15
 1642449.0,Tolu Smith,2027,15
 1642389.0,Zyon Pullin,2027,12
 1643633.0,Graham Ike,2027,15
-1631124.0,Julian Strawther,2027,7
 1629611.0,Terance Mann,2027,12
 203903.0,Jordan Clarkson,2027,13
-1642948.0,Ryan Nembhard,2027,10
 1631323.0,Simone Fontecchio,2027,13
 1630590.0,Scotty Pippen Jr.,2027,8
+1643542.0,Tarris Reed Jr.,2027,16
 1628991.0,Jaren Jackson Jr.,2027,5
 1643624.0,Bryce Hopkins,2027,9
 1641989.0,Elijah Harkless,2027,11
-1641807.0,Norchad Omier,2027,9
 1629018.0,Gary Trent Jr.,2027,10
 1642404.0,Chaz Lanier,2027,14
 1631457.0,Alex Morales,2027,12
 201144.0,Mike Conley,2027,11
+1642959.0,Chris Youngblood,2027,10
 1642359.0,Pacôme Dadiet,2027,12
 203991.0,Clint Capela,2027,10
-1642959.0,Chris Youngblood,2027,9
 1642348.0,Justin Edwards,2027,14
 1630696.0,Dru Smith,2027,11
-1643542.0,Tarris Reed Jr.,2027,15
 1627747.0,Caris LeVert,2027,10
 1643555.0,Jaron Pierre Jr.,2027,7
 201599.0,DeAndre Jordan,2027,7
@@ -27633,6 +27633,7 @@ nba_id,Player,year,G
 1631094.0,Paolo Banchero,2027,2
 1643517.0,Dailyn Swain,2027,7
 1629605.0,Tacko Fall,2027,11
+1643551.0,Ja'Kobi Gillespie,2027,7
 1643520.0,Koa Peat,2027,14
 1642949.0,Yanic Konan Niederhäuser,2027,5
 1643813.0,Alpha Diallo,2027,9
@@ -27644,7 +27645,6 @@ nba_id,Player,year,G
 1643133.0,Lawson Lovering,2027,7
 1643133.0,Lawson Lovering,2027,2
 1643133.0,Lawson Lovering,2027,5
-1643551.0,Ja'Kobi Gillespie,2027,6
 202695.0,Kawhi Leonard,2027,2
 1642853.0,Rasheer Fleming,2027,10
 1626172.0,Kevon Looney,2027,7
@@ -27664,6 +27664,7 @@ nba_id,Player,year,G
 1641712.0,Rayan Rupert,2027,5
 1631105.0,Jalen Duren,2027,2
 1641871.0,Duop Reath,2027,8
+202699.0,Tobias Harris,2027,2
 1643588.0,Tobi Lawal,2027,8
 1642962.0,Drake Powell,2027,5
 1643721.0,Carson Cooper,2027,4
@@ -27671,8 +27672,8 @@ nba_id,Player,year,G
 1643721.0,Carson Cooper,2027,3
 1631126.0,Caleb Love,2027,6
 1642882.0,Julian Reese,2027,6
+1642910.0,John Tonje,2027,8
 1641780.0,Johni Broome,2027,4
-1642910.0,John Tonje,2027,7
 1642400.0,Tristan Enaruna,2027,3
 1641724.0,Jett Howard,2027,8
 1627827.0,Dorian Finney-Smith,2027,7
@@ -27696,7 +27697,6 @@ nba_id,Player,year,G
 1630658.0,Colin Castleton,2027,5
 1643589.0,Tyler Nickel,2027,3
 1641747.0,DaRon Holmes,2027,6
-202699.0,Tobias Harris,2027,1
 1642881.0,Bogoljub Markovic,2027,3
 1642879.0,Ben Saraf,2027,2
 1641767.0,Ben Sheppard,2027,1
