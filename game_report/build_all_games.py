@@ -15,7 +15,8 @@ def load_player_game_spine(year, ps=False, cache_dir='year_files'):
     The per-date player dashboards report a traded player under his LATER team, so merging on (TEAM_ID, date) attaches his pre-trade games to the later team's
     game whenever that team also played that night (e.g. Terrence Ross, 2016-10-26: a TOR game, filed under ORL's). The spine says which team he played for in
     which game. It is read from year_files/<year>[ps]_spine.csv, exported from nba-pipeline's player_game (shared/export_player_game_spine.py), so no NBA API call
-    is made. A missing file gives an empty spine; the shot-data lookup in build_all_games and the old fallbacks then apply."""
+    is made. Three players who were on the floor for under 25 seconds and are in no play-by-play row (Ronnie Brewer 2013-12-25, Troy Daniels 2014-11-04, Trevon
+    Duval 2019-02-11) were added by hand from leaguegamelog on 2026-12-15: a new export has to keep them. A missing file gives an empty spine; the shot-data lookup in build_all_games and the old fallbacks then apply."""
     trail = 'ps' if ps else ''
     path = os.path.join(cache_dir, f'{year}{trail}_spine.csv')
     cols = ['PLAYER_ID', 'date', 'SPINE_GAME_ID', 'SPINE_TEAM_ID', 'SPINE_TEAM_ABBR']
@@ -53,6 +54,19 @@ def relabel_from_spine(datedf, spine_day, abbr_map=None):
     abbr = out.loc[has, 'TEAM_ID'].map(abbr_map or {}).fillna(out.loc[has, 'SPINE_TEAM_ABBR'])
     out.loc[has, 'TEAM_ABBREVIATION'] = abbr
     return out.drop(columns=['SPINE_TEAM_ID', 'SPINE_TEAM_ABBR']), changed
+
+
+def finish_trade_labels(frame):
+    """team_poss and TEAM_ABBR follow the corrected TEAM_ID (2026-12-15). The scrape looked both up by the later team, so a traded player's rows kept that
+    team's possessions (or none) and abbreviation after relabel_from_spine: 25,600 and 26,500 rows of 2013-14 to 2025-26. team_poss is one number per
+    team-game, so it is taken from the rest of the team."""
+    if 'team_poss' in frame.columns:
+        own = frame.groupby(['GAME_ID', 'TEAM_ID'])['team_poss'].transform(lambda s: s.mode().iloc[0] if s.notna().any() else s)
+        frame['team_poss'] = own.fillna(frame['team_poss'])
+    if 'TEAM_ABBR' in frame.columns:
+        other = frame['TEAM_ABBR'].notna() & (frame['TEAM_ABBR'] != frame['TEAM_ABBREVIATION'])
+        frame.loc[other, 'TEAM_ABBR'] = frame.loc[other, 'TEAM_ABBREVIATION']
+    return frame
 
 
 def get_dates(start_year, end_year, ps=False):
@@ -181,6 +195,8 @@ def build_all_games(year=2026, ps=False):
         for col in ('HTM', 'VTM'):
             known = save_frame['GAME_ID'].map(home_away[col])
             save_frame[col] = known.fillna(save_frame[col]) if col in save_frame.columns else known
+
+        save_frame = finish_trade_labels(save_frame)
 
         # Save individual game CSVs
         for game_id in save_frame['GAME_ID'].unique():
